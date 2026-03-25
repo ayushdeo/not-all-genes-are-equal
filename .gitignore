@@ -1,0 +1,10 @@
+data_spatial_omics/
+model_results/
+*.zip
+*.npy
+*.pt
+*.pth
+*.h5ad
+__pycache__/
+.vscode/
+*.pyc
