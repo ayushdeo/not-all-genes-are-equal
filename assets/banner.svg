@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Not All Genes Are Equal">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070d"/><stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3fb950"/><stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: Consolas, Menlo, Monaco, monospace; }
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1200" height="6" fill="url(#accent)"/>
+
+  <!-- spatial spots motif -->
+  <g>
+    <circle cx="980"  cy="80"  r="9" fill="#3fb950"/><circle cx="1015" cy="70" r="7" fill="#2ea043"/>
+    <circle cx="1050" cy="95"  r="10" fill="#58a6ff"/><circle cx="1090" cy="78" r="6" fill="#1f6feb"/>
+    <circle cx="1130" cy="100" r="8" fill="#3fb950"/><circle cx="1000" cy="130" r="7" fill="#9b5cff"/>
+    <circle cx="1045" cy="150" r="11" fill="#58a6ff"/><circle cx="1090" cy="135" r="7" fill="#3fb950"/>
+    <circle cx="1130" cy="158" r="9" fill="#1f6feb"/><circle cx="1010" cy="185" r="8" fill="#2ea043"/>
+    <circle cx="1055" cy="205" r="7" fill="#9b5cff"/><circle cx="1100" cy="190" r="10" fill="#58a6ff"/>
+    <circle cx="1140" cy="212" r="7" fill="#3fb950"/>
+  </g>
+
+  <text x="64" y="118" class="sans" font-size="48" font-weight="700" fill="#e6edf3">Not All Genes Are Equal</text>
+  <text x="66" y="160" class="mono" font-size="19" fill="#9fb0c3">Predicting spatial gene expression from H&amp;E histology</text>
+  <text x="66" y="186" class="mono" font-size="19" fill="#9fb0c3">BLEEP contrastive learning + gene-selection baselines</text>
+
+  <g class="mono" font-size="15" fill="#7d8590">
+    <text x="66" y="238">PyTorch</text><text x="170" y="238" fill="#30363d">|</text>
+    <text x="190" y="238">ResNet50</text><text x="300" y="238" fill="#30363d">|</text>
+    <text x="320" y="238">Contrastive (CLIP-style)</text><text x="590" y="238" fill="#30363d">|</text>
+    <text x="610" y="238">scanpy / anndata</text><text x="790" y="238" fill="#30363d">|</text>
+    <text x="810" y="238">10x Visium</text>
+  </g>
+  <text x="66" y="278" class="mono" font-size="13" fill="#484f58">Spatial transcriptomics · gene expression imputation · github.com/ayushdeo</text>
+</svg>

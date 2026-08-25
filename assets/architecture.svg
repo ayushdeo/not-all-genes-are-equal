@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="BLEEP architecture">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070d"/><stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#58a6ff"/>
+    </marker>
+    <style>
+      .sans { font-family: "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: Consolas, Menlo, Monaco, monospace; }
+      .b1 { fill: rgba(88,166,255,0.08); stroke: rgba(88,166,255,0.32); stroke-width:1.5; }
+      .b2 { fill: rgba(63,185,80,0.08); stroke: rgba(63,185,80,0.34); stroke-width:1.5; }
+      .b3 { fill: rgba(155,92,255,0.09); stroke: rgba(155,92,255,0.34); stroke-width:1.5; }
+      .t { fill:#e6edf3; } .d { fill:#8b949e; }
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <text x="24" y="38" class="sans" font-size="18" font-weight="700" fill="#e6edf3">Contrastive image ↔ expression alignment, then k-NN retrieval for imputation</text>
+
+  <!-- image branch -->
+  <rect class="b1" x="24"  y="70" width="190" height="70" rx="10"/>
+  <text x="40" y="100" class="sans t" font-size="15" font-weight="700">H&amp;E patch</text>
+  <text x="40" y="122" class="mono d" font-size="12">224×224, spot-centered</text>
+  <rect class="b1" x="254" y="70" width="190" height="70" rx="10"/>
+  <text x="270" y="100" class="sans t" font-size="15" font-weight="700">ResNet50 encoder</text>
+  <text x="270" y="122" class="mono d" font-size="12">image → 256-d</text>
+
+  <!-- expression branch -->
+  <rect class="b2" x="24"  y="190" width="190" height="70" rx="10"/>
+  <text x="40" y="220" class="sans t" font-size="15" font-weight="700">Gene expression</text>
+  <text x="40" y="242" class="mono d" font-size="12">log1p, union HVG</text>
+  <rect class="b2" x="254" y="190" width="190" height="70" rx="10"/>
+  <text x="270" y="220" class="sans t" font-size="15" font-weight="700">Expression encoder</text>
+  <text x="270" y="242" class="mono d" font-size="12">expr → 256-d</text>
+
+  <!-- joint space -->
+  <rect class="b3" x="510" y="118" width="200" height="94" rx="12"/>
+  <text x="526" y="150" class="sans t" font-size="15" font-weight="700">Joint embedding</text>
+  <text x="526" y="174" class="mono d" font-size="12">contrastive loss</text>
+  <text x="526" y="194" class="mono d" font-size="12">(image ↔ expr)</text>
+
+  <!-- retrieval + output -->
+  <rect class="b1" x="770" y="118" width="180" height="94" rx="12"/>
+  <text x="786" y="150" class="sans t" font-size="15" font-weight="700">k-NN retrieval</text>
+  <text x="786" y="174" class="mono d" font-size="12">avg / weighted /</text>
+  <text x="786" y="194" class="mono d" font-size="12">top-1 aggregation</text>
+
+  <rect class="b2" x="1000" y="118" width="176" height="94" rx="12"/>
+  <text x="1016" y="150" class="sans t" font-size="15" font-weight="700">Predicted expr.</text>
+  <text x="1016" y="174" class="mono d" font-size="12">gene-wise PCC</text>
+  <text x="1016" y="194" class="mono d" font-size="12">spot-wise PCC</text>
+
+  <g stroke="#58a6ff" stroke-width="2" marker-end="url(#arw)">
+    <line x1="216" y1="105" x2="250" y2="105"/>
+    <line x1="216" y1="225" x2="250" y2="225"/>
+    <line x1="446" y1="105" x2="600" y2="150" stroke="#9b5cff"/>
+    <line x1="446" y1="225" x2="600" y2="182" stroke="#9b5cff"/>
+    <line x1="712" y1="165" x2="766" y2="165"/>
+    <line x1="952" y1="165" x2="998" y2="165" stroke="#3fb950"/>
+  </g>
+</svg>
